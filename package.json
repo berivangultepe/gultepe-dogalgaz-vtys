@@ -1,0 +1,16 @@
+{
+  "name": "gultepe-dogalgaz-crud",
+  "version": "1.0.0",
+  "description": "Doğalgaz Taahhüt, Keşif ve Proje Onay Takip Sistemi - VTYS II 8. Hafta: temel CRUD uygulaması",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "smoke": "node scripts/smoke-test.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mssql": "^10.0.2"
+  }
+}
