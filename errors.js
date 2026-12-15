@@ -57,6 +57,11 @@ function hataYanit(res, err) {
   const mesaj = err.message || '';
   const ad = kuralAdi(mesaj);
 
+  // Trigger ve saklı yordamların THROW ile verdiği iş kuralı hataları (50000-59999): mesaj olduğu gibi iletilir.
+  if (no >= 50000 && no < 60000) {
+    return res.status(409).json({ hata: mesaj, kural: 'ERR' + no });
+  }
+
   if (no === 2601 || no === 2627) {
     return res.status(409).json({ hata: KURAL[ad] || 'Bu değer zaten kayıtlı (benzersizlik kuralı).', kural: ad });
   }
