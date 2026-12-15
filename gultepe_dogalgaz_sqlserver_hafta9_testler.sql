@@ -1,4 +1,4 @@
--- =====================================================================
+﻿-- =====================================================================
 -- 9. Hafta: View ve Stored Procedure testleri (SQL Server)
 -- Önce gultepe_dogalgaz_sqlserver_hafta9_view_sp.sql çalıştırılmış olmalıdır.
 -- İpucu: sonuçların tek bölmede görünmesi için çalıştırmadan önce Ctrl+T (Results to Text) seçin.
@@ -183,7 +183,7 @@ SELECT @durum = Durum FROM PROJE_DOSYASI WHERE ProjeID = @p;
 IF @sonuc = N'Bekliyor' AND @durum = N'Onaylandı'
 BEGIN PRINT N'T14b GEÇTİ: Başarısız işlem geri alındı (randevu Bekliyor, proje Onaylandı)'; SET @gecen = @gecen + 1; END
 ELSE
-BEGIN PRINT N'T14b KALDI: randevu=' + ISNULL(@sonuc, N'?') + N', proje=' + ISNULL(@durum, N'?'); SET @kalan = @kalan + 1; END
+BEGIN PRINT N'T14b KALDI: randevu=' + ISNULL(@sonuc, N'?') + N', proje=' + ISNULL(@durum, N'?'); SET @kalan = @kalan + 1; END;
 
 BEGIN TRY
     EXEC sp_GazAcimiTamamla @RandevuID = @r, @IslemYapan = N'Yetkili Mühendis';
@@ -198,7 +198,7 @@ SELECT @durum = Durum FROM PROJE_DOSYASI WHERE ProjeID = @p;
 IF @sonuc = N'Yapıldı' AND @durum = N'Gaz Açıldı'
 BEGIN PRINT N'T15b GEÇTİ: Randevu Yapıldı ve proje Gaz Açıldı (tek transaction)'; SET @gecen = @gecen + 1; END
 ELSE
-BEGIN PRINT N'T15b KALDI: randevu=' + ISNULL(@sonuc, N'?') + N', proje=' + ISNULL(@durum, N'?'); SET @kalan = @kalan + 1; END
+BEGIN PRINT N'T15b KALDI: randevu=' + ISNULL(@sonuc, N'?') + N', proje=' + ISNULL(@durum, N'?'); SET @kalan = @kalan + 1; END;
 
 BEGIN TRY
     EXEC sp_GazAcimiTamamla @RandevuID = @r, @IslemYapan = N'Yetkili Mühendis';
@@ -215,13 +215,16 @@ SELECT @sayi = COUNT(*) FROM PROJE_REVIZYON_LOG WHERE ProjeID = @p;
 IF @sayi = 6
 BEGIN PRINT N'T17 GEÇTİ: Altı durum değişikliği log tablosuna yazıldı'; SET @gecen = @gecen + 1; END
 ELSE
-BEGIN PRINT N'T17 KALDI: log sayısı ' + CAST(@sayi AS NVARCHAR(10)) + N' (6 bekleniyordu)'; SET @kalan = @kalan + 1; END
+BEGIN PRINT N'T17 KALDI: log sayısı ' + CAST(@sayi AS NVARCHAR(10)) + N' (6 bekleniyordu)'; SET @kalan = @kalan + 1; END;
 
 PRINT N'--- Projenin revizyon geçmişi (beklenen 6 satır)';
 SELECT LogID, EskiDurum, YeniDurum, RetGerekcesi, IslemYapan FROM PROJE_REVIZYON_LOG WHERE ProjeID = @p ORDER BY LogID;
 
 -- Temizlik: test kayıtları silinir
+-- 10. Hafta'dan sonra log değiştirilemez (trg_LogDegistirilemez); temizlik için trigger geçici kapatılır
+IF OBJECT_ID(N'trg_LogDegistirilemez', N'TR') IS NOT NULL DISABLE TRIGGER trg_LogDegistirilemez ON PROJE_REVIZYON_LOG;
 DELETE FROM PROJE_REVIZYON_LOG WHERE ProjeID = @p;
+IF OBJECT_ID(N'trg_LogDegistirilemez', N'TR') IS NOT NULL ENABLE TRIGGER trg_LogDegistirilemez ON PROJE_REVIZYON_LOG;
 DELETE FROM RANDEVU WHERE DaireID = @d;
 DELETE FROM PROJE_DOSYASI WHERE ProjeID = @p;
 DELETE FROM KESIF WHERE DaireID = @d;
