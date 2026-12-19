@@ -1,4 +1,4 @@
-﻿-- =====================================================================
+-- =====================================================================
 -- 9. Hafta: View ve Stored Procedure testleri (SQL Server)
 -- Önce gultepe_dogalgaz_sqlserver_hafta9_view_sp.sql çalıştırılmış olmalıdır.
 -- İpucu: sonuçların tek bölmede görünmesi için çalıştırmadan önce Ctrl+T (Results to Text) seçin.
