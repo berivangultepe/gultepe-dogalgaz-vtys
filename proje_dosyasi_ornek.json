@@ -1,0 +1,67 @@
+{
+  "projeId": 4,
+  "durum": "Ret",
+  "musteri": {
+    "adSoyad": "Ali Çelik",
+    "telefon": "0500 000 00 04"
+  },
+  "tesisat": {
+    "adres": "Çarşı Mah. Gül Sok. No:21 D:6",
+    "ilce": "Üsküdar",
+    "tur": "Bireysel"
+  },
+  "kesif": {
+    "kesifTarihi": "2026-08-25",
+    "petekMetraji": 30,
+    "kombiTipi": "Yoğuşmalı",
+    "kombiModeli": "Model C 28 kW",
+    "onerilenBedel": 39500,
+    "nihaiBedel": 36000,
+    "bedelRevizeNedeni": "Müşteri ile pazarlık",
+    "teklifDurumu": "Kabul Edildi"
+  },
+  "dagitim": {
+    "sirket": "İGDAŞ",
+    "takipNo": "IGD-2026-00160",
+    "basvuruTarihi": "2026-09-08"
+  },
+  "revizyonGecmisi": [
+    {
+      "yeniDurum": "Çizimde",
+      "islemTarihi": "2026-09-05T10:00:00",
+      "islemYapan": "Yetkili Mühendis"
+    },
+    {
+      "eskiDurum": "Çizimde",
+      "yeniDurum": "Dağıtımda",
+      "islemTarihi": "2026-09-08T10:00:00",
+      "islemYapan": "Yetkili Mühendis"
+    },
+    {
+      "eskiDurum": "Dağıtımda",
+      "yeniDurum": "Ret",
+      "retGerekcesi": "Kolon hattı çapı yetersiz",
+      "islemTarihi": "2026-09-17T13:00:00",
+      "islemYapan": "Yetkili Mühendis"
+    },
+    {
+      "eskiDurum": "Ret",
+      "yeniDurum": "Çizimde",
+      "islemTarihi": "2026-09-18T09:00:00",
+      "islemYapan": "Yetkili Mühendis"
+    },
+    {
+      "eskiDurum": "Çizimde",
+      "yeniDurum": "Dağıtımda",
+      "islemTarihi": "2026-09-22T10:00:00",
+      "islemYapan": "Yetkili Mühendis"
+    },
+    {
+      "eskiDurum": "Dağıtımda",
+      "yeniDurum": "Ret",
+      "retGerekcesi": "Sayaç yeri uygun değil",
+      "islemTarihi": "2026-10-02T14:30:00",
+      "islemYapan": "Yetkili Mühendis"
+    }
+  ]
+}

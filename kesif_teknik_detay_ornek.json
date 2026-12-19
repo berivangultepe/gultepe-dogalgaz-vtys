@@ -1,0 +1,23 @@
+{
+  "kesifId": 14,
+  "tesisatTuru": "Bina Kolon",
+  "notlar": "A blok kolon hattı yenileme",
+  "kolonHatti": {
+    "blok": "A",
+    "katSayisi": 5,
+    "bagimsizBolumSayisi": 10,
+    "mevcutBoruCapi": "1 inç",
+    "yeniBoruCapi": "1 1/4 inç",
+    "tahminiUzunlukMetre": 42
+  },
+  "sayacGruplari": [
+    {
+      "konum": "Zemin kat giriş",
+      "sayacAdedi": 5
+    },
+    {
+      "konum": "Bodrum",
+      "sayacAdedi": 5
+    }
+  ]
+}
