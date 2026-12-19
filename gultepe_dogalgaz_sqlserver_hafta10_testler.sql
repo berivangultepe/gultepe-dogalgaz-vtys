@@ -226,7 +226,7 @@ END CATCH;
 IF (SELECT COUNT(*) FROM PROJE_REVIZYON_LOG WHERE ProjeID = @p AND EskiDurum = N'Çizimde' AND YeniDurum = N'Dağıtımda' AND IslemYapan = N'Yetkili Mühendis') = 1
 BEGIN PRINT N'A13b GEÇTİ: Trigger log kaydını otomatik yazdı (1 satır, Çizimde → Dağıtımda, Yetkili Mühendis)'; SET @gecen = @gecen + 1; END
 ELSE
-BEGIN PRINT N'A13b KALDI: Trigger log kaydını otomatik yazdı (1 satır, Çizimde → Dağıtımda, Yetkili Mühendis)'; SET @kalan = @kalan + 1; END
+BEGIN PRINT N'A13b KALDI: Trigger log kaydını otomatik yazdı (1 satır, Çizimde → Dağıtımda, Yetkili Mühendis)'; SET @kalan = @kalan + 1; END;
 
 
 BEGIN TRY
@@ -270,7 +270,7 @@ END CATCH;
 IF (SELECT COUNT(*) FROM MUSTERI) = @m0 + 1 AND (SELECT COUNT(*) FROM DAIRE) = @d0 + 1 AND (SELECT COUNT(*) FROM RANDEVU) = @r0 + 1
 BEGIN PRINT N'B1b GEÇTİ: COMMIT sonrası üç tabloda da +1 kayıt var'; SET @gecen = @gecen + 1; END
 ELSE
-BEGIN PRINT N'B1b KALDI: COMMIT sonrası üç tabloda da +1 kayıt var'; SET @kalan = @kalan + 1; END
+BEGIN PRINT N'B1b KALDI: COMMIT sonrası üç tabloda da +1 kayıt var'; SET @kalan = @kalan + 1; END;
 
 
 BEGIN TRY
@@ -286,9 +286,9 @@ END CATCH;
 
 
 IF (SELECT COUNT(*) FROM MUSTERI) = @m0 + 1 AND (SELECT COUNT(*) FROM DAIRE) = @d0 + 1 AND (SELECT COUNT(*) FROM RANDEVU) = @r0 + 1 AND NOT EXISTS (SELECT 1 FROM MUSTERI WHERE AdSoyad = N'Tx Müşteri 2')
-BEGIN PRINT N'B2b GEÇTİ: ROLLBACK sonrası yetim müşteri/daire kalmadı (sayılar B1''deki gibi, Tx Müşteri 2 yok)'; SET @gecen = @gecen + 1; END
+BEGIN PRINT N'B2b GEÇTİ: ROLLBACK sonrası yetim müşteri/daire kalmadı (sayılar B1 ile aynı gibi, Tx Müşteri 2 yok)'; SET @gecen = @gecen + 1; END
 ELSE
-BEGIN PRINT N'B2b KALDI: ROLLBACK sonrası yetim müşteri/daire kalmadı (sayılar B1''deki gibi, Tx Müşteri 2 yok)'; SET @kalan = @kalan + 1; END
+BEGIN PRINT N'B2b KALDI: ROLLBACK sonrası yetim müşteri/daire kalmadı (sayılar B1 ile aynı gibi, Tx Müşteri 2 yok)'; SET @kalan = @kalan + 1; END;
 
 
 BEGIN TRY
@@ -306,7 +306,7 @@ END CATCH;
 IF (SELECT COUNT(*) FROM MUSTERI) = @m0 + 1 AND (SELECT COUNT(*) FROM DAIRE) = @d0 + 1 AND NOT EXISTS (SELECT 1 FROM MUSTERI WHERE AdSoyad = N'Tx Müşteri 3')
 BEGIN PRINT N'B3b GEÇTİ: ROLLBACK sonrası Tx Müşteri 3 kaydı yok, sayılar değişmedi'; SET @gecen = @gecen + 1; END
 ELSE
-BEGIN PRINT N'B3b KALDI: ROLLBACK sonrası Tx Müşteri 3 kaydı yok, sayılar değişmedi'; SET @kalan = @kalan + 1; END
+BEGIN PRINT N'B3b KALDI: ROLLBACK sonrası Tx Müşteri 3 kaydı yok, sayılar değişmedi'; SET @kalan = @kalan + 1; END;
 
 
 -- B4: Elle yazılmış transaction: ROLLBACK ve COMMIT
@@ -319,7 +319,7 @@ ROLLBACK TRANSACTION;
 IF NOT EXISTS (SELECT 1 FROM MUSTERI WHERE AdSoyad = N'Manuel Rollback') AND @@TRANCOUNT = 0
 BEGIN PRINT N'B4b GEÇTİ: ROLLBACK sonrası kayıt yok (@@TRANCOUNT = 0)'; SET @gecen = @gecen + 1; END
 ELSE
-BEGIN PRINT N'B4b KALDI: ROLLBACK sonrası kayıt yok (@@TRANCOUNT = 0)'; SET @kalan = @kalan + 1; END
+BEGIN PRINT N'B4b KALDI: ROLLBACK sonrası kayıt yok (@@TRANCOUNT = 0)'; SET @kalan = @kalan + 1; END;
 
 
 BEGIN TRANSACTION;
@@ -329,7 +329,7 @@ COMMIT TRANSACTION;
 IF EXISTS (SELECT 1 FROM MUSTERI WHERE AdSoyad = N'Manuel Commit')
 BEGIN PRINT N'B4c GEÇTİ: COMMIT sonrası kayıt kalıcı'; SET @gecen = @gecen + 1; END
 ELSE
-BEGIN PRINT N'B4c KALDI: COMMIT sonrası kayıt kalıcı'; SET @kalan = @kalan + 1; END
+BEGIN PRINT N'B4c KALDI: COMMIT sonrası kayıt kalıcı'; SET @kalan = @kalan + 1; END;
 
 
 -- B5: Trigger ile transaction birlikte: kural ihlali transaction'ın tamamını geri alır
